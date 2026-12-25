@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas, Daniella ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse, #2c5443, #0b1d18);
+    font-family: Georgia, serif;
+    color: #f7e8cd;
+    overflow-x: hidden;
+}
+
+main {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px;
+}
+
+.book {
+    position: relative;
+    width: min(86vw, 390px, 60svh);
+    aspect-ratio: 4 / 5;
+    perspective: 1500px;
+    z-index: 1;
+}
+
+.page {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse, #fff9e9, #ead9b9);
+    border-radius: 5px 12px 12px 5px;
+    padding: 10%;
+    text-align: center;
+    color: #244032;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 15px 35px #0005;
+    transform-origin: left center;
+    backface-visibility: hidden;
+    transition: transform 0.9s ease-in-out;
+}
+
+.page::before {
+    content: "";
+    position: absolute;
+    inset: 4%;
+    border: 1px solid #ba9659;
+    border-radius: 5px;
+    pointer-events: none;
+}
+
+.cover {
+    z-index: 3;
+    background-image: url("cover.png");
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+}
+
+.message {
+    z-index: 2;
+    cursor: pointer;
+}
+
+.surprise {
+    z-index: 1;
+}
+
+.turned {
+    transform: rotateY(-180deg);
+    pointer-events: none;
+}
+
+h1 {
+    font-size: clamp(24px, 6vw, 36px);
+    font-weight: normal;
+    font-style: italic;
+    margin: 15px 0;
+}
+
+p {
+    font-size: clamp(16px, 4vw, 22px);
+    line-height: 1.5;
+}
+
+.signature {
+    font-style: italic;
+    font-size: 24px;
+}
+
+.ornament {
+    color: #b18a45;
+    font-size: 22px;
+    letter-spacing: 5px;
+}
+
+.photo {
+    width: 100%;
+    aspect-ratio: 944 / 630;
+    position: relative;
+    overflow: hidden;
+    border: 4px solid white;
+    outline: 1px solid #ba9659;
+    margin: 20px 0;
+    box-shadow: 0 5px 15px #0002;
+    border-radius: 4px;
+}
+
+.photo img {
+    position: absolute;
+    width: 100%;
+    height: auto;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+}
+
+.ps {
+    color: #9a3434;
+    font-style: italic;
+}
+
+.heart {
+    color: #a52a2a;
+    font-size: 28px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+}
+
+button {
+    background: #244b3c;
+    color: #f6e5c1;
+    border: 1px solid #bda56f;
+    padding: 12px 24px;
+    font: 16px Georgia, serif;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #39634d;
+}
+
+button[hidden] {
+    display: none;
+}
+
+.snowflake {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    from {
+        transform: translateY(-20px);
+    }
+    to {
+        transform: translate(30px, 110vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<div class="book">
+
+    <!-- Third page -->
+    <section class="page surprise">
+        <div class="ornament">✦ ❄ ✦</div>
+
+        <div class="photo">
+            <img src="photo.png" alt="Our special photo together">
+        </div>
+
+        <p class="ps">
+            Ps: Santa has a surprise for you
+        </p>
+
+        <div class="heart">♥</div>
+    </section>
+
+    <!-- Second page -->
+    <section class="page message" id="message" onclick="nextPage()">
+
+        <div class="ornament">✦ ❄ ✦</div>
+
+        <h1>Dear Daniella</h1>
+
+        <p>
+            I hope you have a wonderful Christmas with your family.
+            I miss you lots and I can’t wait for you to be with me.
+        </p>
+
+        <p class="signature">Love from Ediz</p>
+
+        <div class="heart">♥</div>
+
+    </section>
+
+    <!-- Front cover -->
+    <section class="page cover" id="cover" onclick="nextPage()">
+    </section>
+
+</div>
+
+<div class="controls">
+    <button id="back" onclick="previousPage()" hidden>
+        Back
+    </button>
+
+    <button id="next" onclick="nextPage()">
+        Open your card
+    </button>
+</div>
+
+</main>
+
+<script>
+let currentPage = 0;
+
+function showPage() {
+    document.getElementById("cover")
+        .classList.toggle("turned", currentPage >= 1);
+
+    document.getElementById("message")
+        .classList.toggle("turned", currentPage >= 2);
+
+    document.getElementById("next").textContent =
+        ["Open your card", "Turn the page", "Close card"][currentPage];
+
+    document.getElementById("back").hidden =
+        currentPage === 0;
+}
+
+function nextPage() {
+    currentPage = (currentPage + 1) % 3;
+    showPage();
+}
+
+function previousPage() {
+    currentPage = Math.max(0, currentPage - 1);
+    showPage();
+}
+
+for (let i = 0; i < 50; i++) {
+    const snow = document.createElement("span");
+
+    snow.className = "snowflake";
+    snow.textContent = "❄";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = 5 + Math.random() * 13 + "px";
+    snow.style.opacity = Math.random() * 0.7;
+    snow.style.animationDuration = 8 + Math.random() * 12 + "s";
+    snow.style.animationDelay = -Math.random() * 15 + "s";
+
+    document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
